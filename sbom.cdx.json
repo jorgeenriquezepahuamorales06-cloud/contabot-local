@@ -1,0 +1,423 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:2b134dd9-39c5-4622-8d6e-e838959bed57",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T12:15:21+00:00",
+    "tools": [
+      {
+        "name": "empaquetar.py (ContaBot Local)"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "contabot-local",
+      "version": "1.0.0"
+    },
+    "properties": [
+      {
+        "name": "python",
+        "value": "3.13.17"
+      },
+      {
+        "name": "sistema_operativo",
+        "value": "Windows 10"
+      },
+      {
+        "name": "dispositivo",
+        "value": "CPU"
+      },
+      {
+        "name": "no_cubre",
+        "value": "sistema operativo, drivers y hardware"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.168.1",
+      "purl": "pkg:pypi/fastapi@0.168.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "purl": "pkg:pypi/idna@3.22",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/numpy@2.5.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openvino",
+      "version": "2026.5.1",
+      "purl": "pkg:pypi/openvino@2026.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openvino-genai",
+      "version": "2026.5.1.0",
+      "purl": "pkg:pypi/openvino-genai@2026.5.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openvino-telemetry",
+      "version": "2026.5.1",
+      "purl": "pkg:pypi/openvino-telemetry@2026.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "OSI Approved :: Apache Software License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openvino-tokenizers",
+      "version": "2026.5.1.0",
+      "purl": "pkg:pypi/openvino-tokenizers@2026.5.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic_core@2.50.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "purl": "pkg:pypi/pyyaml@6.0.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing_extensions@4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "purl": "pkg:pypi/uvicorn@0.58.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "Qwen3-1.7B-int4-ov",
+      "version": "int4-sym-g128",
+      "supplier": {
+        "name": "Qwen (Alibaba Cloud); conversión OpenVINO"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/Qwen/Qwen3-1.7B"
+        },
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/OpenVINO/Qwen3-1.7B-int4-ov"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f15d719cab2e475444ff84d77d432ecf757e0ec5b93dc1b48710802f96ef34f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8d5e2cd13e046009835c488c2005d8f477ae8a0302e3e999cbd430ba0af9af19"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "skills/captura-prospecto/SKILL.md",
+      "version": "1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ad6e69a768707b530fae6264be290735865e03eb04c5e8229e8c48559421f53"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "skills/escalar-fiscal/SKILL.md",
+      "version": "1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c56a28804e2f8ec6f341a055166703ad0bd53bc8e6c0efc852337f6b204f40e5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "skills/faq-despacho/SKILL.md",
+      "version": "1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cfb8b3621b17d5d382466c4915fd86c9ae7123af7fd304cab6acfdb289335aae"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "politica/politica.yaml",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78bbf8ee6c070a17e2a6156d255d96b5da196c7e4c47f4b0cd906a5e01f208fe"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "politica/politica.lock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e24890ac0d50898b2999decd39ebcb420cff88a8cc377daa46bf2eb4984bb26"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "datos/faq.csv",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "486e9b8cc1762e546cf2a1de477290ad49081c9fda5f4ef59156a663fc5a8a4d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# ContaBot Local: solo lo necesario para EJECUTAR (la conversión del modelo usa el kit de la Práctica 0)
+openvino-genai
+fastapi
+uvicorn
+pyyaml
+psutil
+python-dotenv

@@ -1,0 +1,11 @@
+categoria,pregunta,respuesta,palabras_clave
+horario,¿Cuál es su horario de atención?,De lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 13:00 (hora del centro de México).,horario atienden abren cierran dias sabado domingo hours open
+servicios,¿Qué servicios ofrecen?,"Contabilidad mensual, declaración anual, nómina, facturación electrónica, alta en el SAT y regularización fiscal.",servicios ofrecen hacen catalogo services offer
+precios,¿Cuánto cuesta la contabilidad mensual?,"Desde $1,200 al mes para persona física y desde $2,500 para persona moral (precio de referencia; el asesor confirma la cotización).",precio costo cuesta cobran tarifa mensual cotizacion
+precios,¿Cuánto cuesta la declaración anual?,Desde $900 para persona física (precio de referencia; el asesor confirma la cotización).,precio costo cuesta declaracion anual
+documentos,¿Qué documentos necesito para contratar?,"Constancia de situación fiscal, identificación oficial y comprobante de domicilio. Nunca pedimos contraseñas del SAT ni e.firma por chat.",documentos requisitos necesito contratar papeles
+privacidad,¿Qué hacen con mis datos?,Solo usamos tu nombre y correo para darte seguimiento; no los compartimos con terceros. ContaBot y sus datos funcionan dentro de la oficina.,datos privacidad personales guardan comparten aviso
+ubicacion,¿Dónde están ubicados?,Atendemos en línea y con cita en oficina (Ciudad de México). El asesor te comparte la dirección al confirmar la cita.,ubicacion direccion oficina donde estan cita
+contacto,¿Cómo hablo con un asesor?,"Deja tu nombre, correo, tipo de persona y el servicio que te interesa; un asesor te contacta en máximo 24 horas hábiles.",asesor contacto hablar persona humano llamar
+pagos,¿Qué formas de pago aceptan?,Transferencia bancaria y tarjeta de débito o crédito. Nunca te pediremos datos de tarjeta por este chat.,pago pagar formas tarjeta transferencia
+tiempos,¿Cuánto tardan en dar de alta en el SAT?,El trámite de alta suele quedar en 1 a 3 días hábiles después de recibir tus documentos completos.,alta sat tiempo tardan dias rfc inscripcion

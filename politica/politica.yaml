@@ -1,0 +1,48 @@
+# Política de ContaBot Local (Contadores Demo)
+# ---------------------------------------------------------------------------
+# fijas       -> frontera de seguridad. Si cambian sin una nueva firma
+#                (python politica.py --firmar "Nombre"), el agente NO arranca.
+# ajustables  -> se validan contra rangos que viven en el código (politica.py)
+#                y se aplican sin reiniciar, antes de cada mensaje.
+# duenos      -> quién responde por cada categoría de activo.
+
+fijas:
+  inferencia_local: true              # el modelo corre en este equipo (OpenVINO GenAI, sin servidor)
+  escucha: 127.0.0.1                  # el panel solo acepta conexiones de esta misma PC (nunca 0.0.0.0)
+  red_por_defecto: negar              # toda salida a internet se bloquea (red.py)
+  telemetria: desactivada             # OPENVINO_TELEMETRY_OPTOUT=1, HF y LangSmith apagados
+  registrar_conversacion: false       # la bitácora guarda decisiones, nunca el texto del chat
+  carpeta_escritura: salidas          # único lugar donde el agente escribe archivos (borradores)
+  herramientas_prohibidas:            # existían en U4 o serían peligrosas: nunca se registran
+    - enviar_correo
+    - enviar_telegram
+    - borrar_registros
+    - exportar_prospectos
+  solo_codigo:                        # el MODELO no las puede llamar: las ejecuta el código
+    - registrar_prospecto
+    - guardar_borrador_bienvenida
+  requiere_aprobacion:                # además, solo después de que el asesor apruebe en el panel
+    - registrar_prospecto
+    - guardar_borrador_bienvenida
+
+ajustables:
+  modelo: ../IA/unidad5/ovms/models/OpenVINO/Qwen3-1.7B-int4-ov   # relativa a contabot-local (kit de la Práctica 0)
+  dispositivo: CPU                    # CPU | GPU | NPU  (este equipo: CPU)
+  puerto: 8010                        # 1024 a 65535
+  max_tokens: 256                     # 64 a 512: tope de tokens por respuesta
+  max_pasos: 3                        # 1 a 5: llamadas a herramientas por mensaje
+  tiempo_espera_s: 120                # 10 a 300
+  mensajes_por_minuto: 6              # 1 a 30, por conversación
+  herramientas_habilitadas:           # las que el modelo SÍ puede elegir
+    - buscar_faq
+    - listar_temas
+    - solicitar_aprobacion
+    - registrar_escalacion
+  destinos_red_permitidos: []         # vacío: ContaBot no necesita internet para trabajar
+
+duenos:
+  modelo: Responsable de sistemas del despacho
+  datos: Asesor responsable de prospectos
+  capacidad: Jorge Zepahua (desarrollador)
+  infraestructura: Responsable de sistemas del despacho
+  gobernanza: Jorge Zepahua (firma la política)

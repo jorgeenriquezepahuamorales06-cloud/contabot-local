@@ -1,0 +1,10 @@
+# ContaBot Local · copia este archivo como .env (no lleva llaves de nube: ya no hacen falta)
+#   copy env_example.txt .env
+#
+# Solo si tu modelo NO está en la ruta de politica/politica.yaml (ajustables.modelo):
+# CONTABOT_MODELO=D:/ruta/a/qwen3-1.7b-int4-mio
+#
+# Privacidad: config.py ya las fija al arrancar; quedan aquí como recordatorio.
+OPENVINO_TELEMETRY_OPTOUT=1
+HF_HUB_OFFLINE=1
+LANGSMITH_TRACING=false

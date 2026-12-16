@@ -1,0 +1,25 @@
+# Secretos y entornos
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Datos operativos (nunca al repositorio): base, bitácora, borradores, caché de huellas
+datos/*.sqlite
+datos/*.sqlite-journal
+datos/auditoria.jsonl
+datos/huellas_modelo.json
+salidas/bienvenida_*.txt
+
+# Modelos y cachés de OpenVINO (pesan GB; se verifican con MODELOS.md)
+modelos/
+*.bin
+.cache_contabot/
+
+# Paquete (se publica como Release en GitHub, con su SHA-256)
+dist/
+
+# Resultados crudos de pruebas (los resúmenes .md sí se suben)
+evidencias/*.csv
+evidencias/*.json

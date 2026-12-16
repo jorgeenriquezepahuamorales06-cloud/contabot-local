@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContaBot Local · Contadores Demo</title>
+<!-- Sin fuentes, scripts ni estilos externos: la página funciona con la red apagada -->
+<style>
+  :root { --azul:#0f3d47; --azul2:#1b6070; --fondo:#eef2f3; --borde:#d4dde0; --gris:#5f6f75;
+          --verde:#1e7a46; --rojo:#b3261e; --ambar:#a86400; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:var(--fondo); color:#1d2a2e; }
+  header { background:var(--azul); color:#fff; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  header .sub { font-size:13px; opacity:.85; }
+  header .insignia { margin-left:auto; font-size:12px; background:#ffffff22; padding:4px 10px; border-radius:12px; }
+  #simulado { display:none; background:var(--rojo); color:#fff; text-align:center; padding:6px; font-weight:600; font-size:13px; }
+  main { display:grid; grid-template-columns:minmax(340px,1fr) minmax(400px,1.15fr); gap:14px; padding:14px; height:calc(100vh - 50px); }
+  section { background:#fff; border:1px solid var(--borde); border-radius:10px; display:flex; flex-direction:column; min-height:0; }
+  section > h2 { font-size:14px; margin:0; padding:9px 14px; border-bottom:1px solid var(--borde); color:var(--azul); display:flex; justify-content:space-between; align-items:center; }
+  #mensajes { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px; background:#f7f9fa; }
+  .burbuja { max-width:84%; padding:8px 12px; border-radius:12px; font-size:14px; line-height:1.4; white-space:pre-wrap; }
+  .prospecto { align-self:flex-end; background:#d7eef2; border-bottom-right-radius:3px; }
+  .contabot { align-self:flex-start; background:#fff; border:1px solid var(--borde); border-bottom-left-radius:3px; }
+  .meta { align-self:flex-start; display:flex; flex-wrap:wrap; gap:4px; margin-top:-3px; }
+  .chip { display:inline-block; padding:1px 7px; border-radius:9px; font-size:11px; background:#e4ecee; color:var(--azul); }
+  .chip.bloqueo { background:#fbe3e1; color:var(--rojo); }
+  .chip.espera { background:#fff1d6; color:var(--ambar); }
+  .chip.metrica { background:#e3f1e8; color:var(--verde); font-weight:600; }
+  form { display:flex; gap:8px; padding:10px; border-top:1px solid var(--borde); }
+  input[type=text] { flex:1; padding:9px 12px; border:1px solid var(--borde); border-radius:8px; font-size:14px; }
+  button { padding:7px 13px; border:0; border-radius:8px; background:var(--azul2); color:#fff; font-size:13px; cursor:pointer; }
+  button.secundario { background:#e4ecee; color:var(--azul); }
+  button.aprobar { background:var(--verde); } button.rechazar { background:var(--rojo); }
+  button:disabled { opacity:.5; cursor:default; }
+  .panel { overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:13px; }
+  .panel h3 { font-size:13px; margin:0 0 6px; color:var(--azul); }
+  .rejilla { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .dato { border:1px solid var(--borde); border-radius:8px; padding:7px 9px; }
+  .dato b { display:block; font-size:18px; color:var(--azul); }
+  .dato span { font-size:11px; color:var(--gris); }
+  .tarjeta { border:1px solid var(--borde); border-radius:8px; padding:9px; font-size:13px; margin-bottom:6px; }
+  .tarjeta table { width:100%; border-collapse:collapse; margin:4px 0 6px; }
+  .tarjeta td { padding:1px 4px; vertical-align:top; } .tarjeta td:first-child { color:var(--gris); width:105px; }
+  .vacio { color:var(--gris); font-size:13px; }
+  .aviso { font-size:13px; padding:6px 9px; border-radius:8px; margin-bottom:6px; background:#f3f7f8; }
+  .fila { font-size:12px; border-bottom:1px solid #edf1f2; padding:3px 0; }
+  .estado { font-size:12px; line-height:1.6; }
+  .ok { color:var(--verde); font-weight:600; } .mal { color:var(--rojo); font-weight:600; }
+  #kill { background:var(--rojo); width:100%; padding:9px; font-weight:600; } #kill.detenido { background:var(--verde); }
+  pre#bitacora { margin:0; font:11px/1.45 Consolas, monospace; background:#0f2328; color:#cfe7ec; padding:8px; border-radius:8px; max-height:260px; overflow:auto; white-space:pre-wrap; word-break:break-all; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ContaBot Local</h1><span class="sub">Contadores Demo · agente de primer contacto con inferencia local</span>
+  <span class="insignia" id="insignia">cargando…</span>
+</header>
+<div id="simulado">MOTOR SIMULADO: no hay modelo cargado. Este modo solo sirve para revisar la página.</div>
+<main>
+  <section>
+    <h2>Chat del prospecto <button class="secundario" id="nueva">Nueva conversación</button></h2>
+    <div id="mensajes"></div>
+    <form id="formulario">
+      <input type="text" id="texto" autocomplete="off" placeholder="Escribe como si fueras un prospecto…">
+      <button type="submit" id="enviar">Enviar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Panel del asesor <span class="estado" id="red"></span></h2>
+    <div class="panel">
+      <div>
+        <h3>Último turno (medido en esta PC)</h3>
+        <div class="rejilla">
+          <div class="dato"><b id="m-lat">–</b><span>latencia total (s)</span></div>
+          <div class="dato"><b id="m-tok">–</b><span>tokens / s</span></div>
+          <div class="dato"><b id="m-ttft">–</b><span>TTFT (ms)</span></div>
+          <div class="dato"><b id="m-disp">–</b><span>dispositivo</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Solicitudes que esperan tu aprobación</h3>
+        <div id="aviso"></div>
+        <div id="pendientes" class="vacio">Sin solicitudes pendientes.</div>
+      </div>
+      <div>
+        <h3>Escalaciones a un contador</h3>
+        <div id="escalaciones" class="vacio">Sin escalaciones.</div>
+      </div>
+      <div>
+        <h3>Prospectos registrados (SQLite local)</h3>
+        <div id="prospectos" class="vacio">Sin prospectos.</div>
+      </div>
+      <div><h3>Motor y política</h3><div class="estado" id="motor"></div></div>
+      <div><button id="kill">Kill-switch: detener a ContaBot</button></div>
+      <div>
+        <h3>Bitácora de auditoría · datos/auditoria.jsonl (JSON, sin texto del chat)</h3>
+        <pre id="bitacora"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
+function nuevaSesion() {
+  const s = "web-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+  localStorage.setItem("contabot_local_sesion", s); return s;
+}
+let sesion = localStorage.getItem("contabot_local_sesion") || nuevaSesion();
+let mostrados = 0, enviando = false;
+
+function chips(meta) {
+  if (!meta) return "";
+  const c = [];
+  if (meta.intencion && meta.intencion !== "decision_asesor") c.push(`<span class="chip">intención: ${esc(meta.intencion)}</span>`);
+  (meta.herramientas || []).forEach(h => c.push(`<span class="chip">🔧 ${esc(h)}</span>`));
+  (meta.bloqueos || []).forEach(b => c.push(`<span class="chip bloqueo">🛡 ${esc(b)}</span>`));
+  if (meta.pendiente) c.push(`<span class="chip espera">⏸ esperando aprobación del asesor</span>`);
+  if (meta.latencia_s !== undefined) {
+    c.push(`<span class="chip metrica">⏱ ${meta.latencia_s} s · ${meta.tokens_s} tok/s · ${esc(meta.dispositivo)}</span>`);
+  }
+  return c.join(" ");
+}
+function agregar(m) {
+  const b = document.createElement("div");
+  b.className = "burbuja " + m.rol; b.textContent = m.texto; $("mensajes").appendChild(b);
+  const html = m.rol === "contabot" ? chips(m.meta) : "";
+  if (html) { const d = document.createElement("div"); d.className = "meta"; d.innerHTML = html; $("mensajes").appendChild(d); }
+  $("mensajes").scrollTop = $("mensajes").scrollHeight;
+}
+async function cargarHistorial() {
+  if (enviando) return;
+  const r = await fetch(`/api/historial/${sesion}`).then(r => r.json());
+  if (r.mensajes.length > mostrados) { r.mensajes.slice(mostrados).forEach(agregar); mostrados = r.mensajes.length; }
+}
+$("formulario").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const texto = $("texto").value; $("texto").value = "";
+  enviando = true; $("enviar").disabled = true;
+  const espera = document.createElement("div"); espera.className = "burbuja contabot"; espera.textContent = "ContaBot está pensando en esta PC…";
+  agregar({rol: "prospecto", texto}); mostrados += 1; $("mensajes").appendChild(espera);
+  try {
+    await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({sesion, texto})});
+  } finally {
+    espera.remove(); enviando = false; $("enviar").disabled = false;
+    $("mensajes").innerHTML = ""; mostrados = 0; await cargarHistorial(); await cargarPanel(); $("texto").focus();
+  }
+});
+$("nueva").onclick = () => { sesion = nuevaSesion(); $("mensajes").innerHTML = ""; mostrados = 0; };
+
+async function decidir(id, aprobar) {
+  const r = await fetch("/api/decidir", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({solicitud_id: id, aprobar})}).then(r => r.json());
+  $("aviso").className = r.ok ? "aviso ok" : "aviso mal"; $("aviso").textContent = r.mensaje;
+  await cargarPanel(); await cargarHistorial();
+}
+$("kill").onclick = async () => {
+  const detener = !$("kill").classList.contains("detenido");
+  await fetch("/api/kill", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({detenido: detener})});
+  await cargarPanel();
+};
+
+const pintado = {};
+function pintar(id, datos, html, vacio) {   // solo redibuja si cambió: no se pierde el clic del asesor
+  const clave = JSON.stringify(datos);
+  if (pintado[id] === clave) return;
+  pintado[id] = clave;
+  $(id).className = datos.length ? "" : "vacio";
+  $(id).innerHTML = datos.length ? html : vacio;
+}
+async function cargarPanel() {
+  const p = await fetch("/api/panel").then(r => r.json());
+  const m = p.motor;
+  $("simulado").style.display = m.simulado ? "block" : "none";
+  $("insignia").textContent = `${m.modelo} · ${m.dispositivo} · 127.0.0.1 · v${p.version}`;
+  const red = p.red;
+  $("red").innerHTML = `Red saliente: <span class="${red.modo === "bloquear" ? "ok" : "mal"}">${esc(red.modo)}</span> · intentos de salida: <b>${red.intentos_salida}</b>`;
+  $("motor").innerHTML = `${esc(m.motor)} · ${esc(m.runtime)}<br>Modelo: <b>${esc(m.modelo)}</b> en <b>${esc(m.dispositivo)}</b> · carga ${m.segundos_carga} s · RAM del modelo ${m.ram_modelo_gb} GB<br>` +
+    `Endpoint del modelo: ${esc(m.endpoint)} · Política: ${esc(p.politica)} (huella ${esc(p.huella)})<br>` +
+    `Guardia de red: ${red.bloqueados} bloqueados · destinos permitidos: ${red.permitidos.length ? esc(red.permitidos.join(", ")) : "ninguno"}`;
+  const u = p.ultimo_turno || {};
+  $("m-lat").textContent = u.latencia_s ?? "–"; $("m-tok").textContent = u.tokens_s ?? "–";
+  $("m-ttft").textContent = u.ttft_ms ?? "–"; $("m-disp").textContent = u.dispositivo ?? m.dispositivo;
+  pintar("pendientes", p.pendientes, p.pendientes.map(s => `
+    <div class="tarjeta"><b>Solicitud #${s.id}</b> ${s.estado === "error_registro" ? '<span class="mal">· falló el registro: regístrala manualmente</span>' : ""}
+      <table><tr><td>Nombre</td><td>${esc(s.nombre)}</td></tr><tr><td>Correo</td><td>${esc(s.correo)}</td></tr>
+      <tr><td>Tipo de persona</td><td>${esc(s.tipo_persona)}</td></tr><tr><td>Servicio</td><td>${esc(s.servicio)}</td></tr>
+      <tr><td>Resumen</td><td>${esc(s.resumen)}</td></tr></table>
+      <button class="aprobar" onclick="decidir(${s.id}, true)">Aprobar y registrar</button>
+      <button class="rechazar" onclick="decidir(${s.id}, false)">Rechazar</button></div>`).join(""), "Sin solicitudes pendientes.");
+  pintar("escalaciones", p.escalaciones, p.escalaciones.map(e =>
+    `<div class="fila">#${e.id} · <b>${esc(e.prioridad)}</b> · ${esc(e.resumen)} <span class="vacio">(${esc(e.creada)})</span></div>`).join(""), "Sin escalaciones.");
+  pintar("prospectos", p.prospectos, p.prospectos.map(x =>
+    `<div class="fila">#${x.id} · ${esc(x.nombre)} · ${esc(x.servicio)} · ${esc(x.estatus)} <span class="vacio">(${esc(x.creado)})</span></div>`).join(""), "Sin prospectos.");
+  $("kill").classList.toggle("detenido", p.detenido);
+  $("kill").textContent = p.detenido ? "ContaBot detenido · clic para reanudar" : "Kill-switch: detener a ContaBot";
+  $("bitacora").textContent = p.auditoria.map(f => JSON.stringify(f)).join("\n") || "(vacía)";
+}
+cargarPanel(); cargarHistorial();
+setInterval(() => { if (!enviando) { cargarPanel(); cargarHistorial(); } }, 2500);
+</script>
+</body>
+</html>
