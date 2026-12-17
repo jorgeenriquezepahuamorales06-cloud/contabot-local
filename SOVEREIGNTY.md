@@ -50,7 +50,7 @@ U4 dependía de 6 servicios en la nube en ejecución (Gemini, Supabase, Render/M
 | Entrante | Solo `127.0.0.1:8010` (`fijas.escucha`, nunca 0.0.0.0) | `netstat -ano \| findstr :8010` |
 | Saliente | **Negar por defecto** (`red.py` intercepta sockets y DNS); destinos permitidos: ninguno | `python red.py`, `prueba_soberania.py`, bitácora |
 | Telemetría | OpenVINO `OPENVINO_TELEMETRY_OPTOUT=1`; Hugging Face offline; LangSmith apagado. **Medido:** con la telemetría encendida OpenVINO intentó salir a `www.google-analytics.com:443`; con la política, 0 intentos | `config.py`, `prueba_soberania.py`, `mitigacion_antes_despues.md` |
-| Sin red | La tarea N2 completa con la red apagada | Video, minuto **[x:xx]** |
+| Sin red | La tarea N2 completa con la red apagada | Video, minuto **4:47** (red apagada, el ping falla) → **5:01** (N2 aprobada y registrada sin red) · [captura 7](docs/capturas/demo_07_sin_red_ping.jpg), [captura 8](docs/capturas/demo_08_sin_red_aprobado.jpg) |
 
 ## 5. Política: fija vs. ajustable
 

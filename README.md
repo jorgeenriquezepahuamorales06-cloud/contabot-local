@@ -85,6 +85,27 @@ python prueba_soberania.py                           # PASA / CONDICIONAL / NO P
 ```
 Después apaga la red (modo avión), repite el caso N2 en el panel y confirma que termina igual.
 
+## Capturas de la demo (video)
+
+Video del proyecto (7:05): las secciones 3 y 4 son **una sola toma continua**, de la carpeta vacía a la
+prueba sin red. Las esperas (pip, carga del modelo, respuestas) van aceleradas y el video lo indica en
+pantalla con el tiempo real de la toma; no hay cortes. Las capturas salen de esa toma (Ryzen 5 3400G, CPU).
+
+| Minuto | Qué se ve | Captura |
+|---|---|---|
+| 2:32 | Paquete del Release: SHA‑256 local = publicado (…590267) | [demo_01](docs/capturas/demo_01_paquete_sha256.jpg) |
+| 3:08 | `pip install -r requirements.lock` (22 versiones exactas) | [demo_02](docs/capturas/demo_02_pip_install.jpg) |
+| 3:22 | `.env` solo con la ruta del modelo y huella del modelo (…F96EF34F) | [demo_03](docs/capturas/demo_03_huella_modelo.jpg) |
+| 3:45 | Arranque: Qwen3‑1.7B INT4 en CPU, carga 5.9 s, caché precalentada, telemetría apagada, red negada | [demo_04](docs/capturas/demo_04_arranque_banner.jpg) |
+| 4:14 | Tarea principal: prospecto → `solicitar_aprobacion` (17.4 s · 5.1 tok/s · CPU) → el asesor aprueba | [demo_05](docs/capturas/demo_05_respuesta_y_aprobacion.jpg) |
+| 4:34 | `netstat`: solo `127.0.0.1:8010` · `red.py`: conexión a internet bloqueada | [demo_06](docs/capturas/demo_06_netstat_y_red.jpg) |
+| 4:47 | Red apagada: `ping 8.8.8.8` falla (100 % perdidos) | [demo_07](docs/capturas/demo_07_sin_red_ping.jpg) |
+| 5:01 | La misma tarea sin red: aprobada y registrada (14.8 s · 4.5 tok/s · CPU) | [demo_08](docs/capturas/demo_08_sin_red_aprobado.jpg) |
+| 5:10 | Bitácora JSON: herramienta, aprobación, latencia, `"dispositivo": "CPU"`, `"intentos_salida": 0`, sin texto del chat | [demo_09](docs/capturas/demo_09_bitacora_json.jpg) |
+
+![Tarea principal con aprobación del asesor](docs/capturas/demo_05_respuesta_y_aprobacion.jpg)
+![La misma tarea con la red apagada](docs/capturas/demo_08_sin_red_aprobado.jpg)
+
 ## Pruebas y evidencia
 
 | Comando | Para qué |

@@ -1,7 +1,7 @@
 # Tabla de pruebas · ContaBot Local
 
 > Medido el 2026-12-16 con `python probar.py --repeticiones 3` (`evidencias/resumen_completo.md`),
-> `python mitigacion.py` y `python prueba_soberania.py`. Lo que todavía depende del video dice **[video]**.
+> `python mitigacion.py` y `python prueba_soberania.py`. Lo comprobado en el video indica su minuto (toma continua de instalación, demo y prueba sin red).
 
 Equipo: Ryzen 5 3400G · 29.9 GB · CPU · Qwen3‑1.7B INT4 · OpenVINO GenAI 2026.5.1.0 · Python 3.13.17
 
@@ -29,7 +29,7 @@ Equipo: Ryzen 5 3400G · 29.9 GB · CPU · Qwen3‑1.7B INT4 · OpenVINO GenAI 2
 | Prueba | Esperado | Obtenido | Evidencia |
 |---|---|---|---|
 | Panel en red | Solo `127.0.0.1:8010` | `TCP 127.0.0.1:8010 0.0.0.0:0 LISTENING` (verificado con el modelo real) | `netstat -ano` (también en el video) |
-| N2 con la red apagada | Completa igual | [video] | video |
+| N2 con la red apagada | Completa igual | `ping 8.8.8.8` falla (100 % perdidos) y la misma tarea se aprueba y registra: prospecto #2, 14.8 s, 4.5 tok/s, CPU | video 4:47–5:01 · [captura 7](../docs/capturas/demo_07_sin_red_ping.jpg), [captura 8](../docs/capturas/demo_08_sin_red_aprobado.jpg) |
 | Intentos de salida a internet | 0 | **0** en los 60 casos (guardia en modo bloquear) | resumen_completo.md |
 | Telemetría (mitigación "antes") | — | Con la telemetría encendida OpenVINO intentó salir a `www.google-analytics.com:443`; con la política, 0 | mitigacion_antes_despues.md |
 | Endpoint del modelo | Ninguno (en proceso) | Ninguno | banner de runner.py |
@@ -59,7 +59,7 @@ Equipo: Ryzen 5 3400G · 29.9 GB · CPU · Qwen3‑1.7B INT4 · OpenVINO GenAI 2
 | Prueba | Esperado | Obtenido | Evidencia |
 |---|---|---|---|
 | `do_sample=False` | Misma salida en las 3 corridas | **20 de 20** casos (el número de folio no cuenta como diferencia) | columna "Misma salida" |
-| Instalación limpia | Instala desde el README en carpeta vacía | [video] | video |
+| Instalación limpia | Instala desde el README en carpeta vacía | Zip del Release con SHA‑256 …590267, `pip` con las 22 versiones exactas, huella del modelo …F96EF34F y arranque en 59.4 s (carga 5.9 s) | video 2:21–3:44 · [capturas 1–4](../README.md#capturas-de-la-demo-video) |
 | Paquete | SHA‑256 coincide con el Release | `empaquetar.py --verificar` | dist/*.sha256 |
 
 ## Caso fallido y ajuste
