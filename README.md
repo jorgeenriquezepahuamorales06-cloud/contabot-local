@@ -10,6 +10,8 @@ Supabase, Render, Gmail, Telegram y LangSmith) a **inferencia local**: Qwen3‑1
 
 Proyecto Integrador U5 · Intel AI for Future Workforce – Agentic AI · Jorge Zepahua
 
+**Video:** https://youtu.be/GBI0JlYXMG0 · [capturas de la demo](#capturas-de-la-demo-video)
+
 ---
 
 ## Qué hace (las 3 tareas de U4, ahora sin nube)
