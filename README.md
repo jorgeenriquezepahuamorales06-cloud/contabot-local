@@ -87,6 +87,9 @@ Después apaga la red (modo avión), repite el caso N2 en el panel y confirma qu
 
 ## Capturas de la demo (video)
 
+- **Video del proyecto (7:05):** https://youtu.be/GBI0JlYXMG0
+- **Toma continua sin editar (respaldo, 12 min, sin cortes ni aceleración):** https://youtu.be/yoNKtDXFeeQ
+
 Video del proyecto (7:05): las secciones 3 y 4 son **una sola toma continua**, de la carpeta vacía a la
 prueba sin red. Las esperas (pip, carga del modelo, respuestas) van aceleradas y el video lo indica en
 pantalla con el tiempo real de la toma; no hay cortes. Las capturas salen de esa toma (Ryzen 5 3400G, CPU).
